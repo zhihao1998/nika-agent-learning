@@ -6,6 +6,8 @@ Skill evolution learns a bundle of Markdown instructions and skills for Claude C
 
 Install this repository with `uv sync --frozen`. Set up a dedicated NIKA `release/0.2.0` checkout with its benchmark, lab backend, sandbox, and judge. The executor stages the bundle in that checkout. Search also requires a working Codex CLI login, Docker, and the local `nika/base:0.2.0` image.
 
+The stock checkout needs no NIKA change. In API-key mode, NIKA runs `claude -p --bare`, which skips `CLAUDE.md` discovery, so the bundle text needs another way into the system prompt. For each batch, the executor writes that text to `.claude/append/<phase>.md` in the skill package and applies [the worker patch](../patches/nika-0.2.0-claude-append-system-prompt.patch), which passes the file with `--append-system-prompt-file`. The executor reverts both after the batch and records the patch digest in `summary.json`. Every arm runs the patched worker; the empty bundle has no `append/` file, so its command matches stock NIKA. A checkout that already contains the change is used as is. The executor stops if the patch does not apply, for example on another NIKA version, and leaves other local edits to the worker untouched. `src/agent/cli/` and `src/agent/skills/` are host-only paths, so neither change invalidates Firecracker lab images.
+
 Copy [the example config](../configs/skillevo/example.json) to `configs/skillevo/local.json` and edit it.
 
 - Set `checkout` and `nika` to the full paths of the NIKA checkout and its `nika` executable. Set `state_dir` to a directory for this study.

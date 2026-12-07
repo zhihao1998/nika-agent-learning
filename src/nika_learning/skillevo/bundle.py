@@ -25,10 +25,18 @@ CONTENT = ("CLAUDE.md", "skills", "reminders")
 # Path of NIKA's shared skill package inside a NIKA checkout. The sandbox
 # workspace receives a copy of it when ``agent.enable_skills`` is true.
 NIKA_SKILLS = "src/agent/skills"
-# NIKA branch exp/skillevo-020 passes .claude/append/<phase>.md to claude -p
-# with --append-system-prompt-file (--bare skips CLAUDE.md discovery). The stock
-# package has no append/ directory, so the empty bundle leaves runs unchanged.
+# HARNESS_PATCH makes NIKA's Claude Code worker pass .claude/append/<phase>.md
+# to claude -p with --append-system-prompt-file (--bare skips CLAUDE.md
+# discovery). The stock package has no append/ directory, so the empty bundle
+# leaves runs unchanged.
 APPEND_DIR = "append"
+HARNESS_PATCH = (
+    Path(__file__).resolve().parents[3]
+    / "patches"
+    / "nika-0.2.0-claude-append-system-prompt.patch"
+)
+# The NIKA file that HARNESS_PATCH changes.
+NIKA_CLAUDE_WORKER = "src/agent/cli/claude/claude_worker.py"
 # Outside the skill package so the agent never sees which candidate it runs.
 STAGED_MARKER = ".skillevo-staged.json"
 
@@ -126,14 +134,59 @@ def phase_text(path: Path, phase: str) -> str:
     return text + "\n" if text else ""
 
 
+def _git_apply(checkout: Path, *args: str) -> bool:
+    """Run ``git apply *args HARNESS_PATCH`` in *checkout*; True on success."""
+    return (
+        subprocess.run(
+            ["git", "-C", str(checkout), "apply", *args, str(HARNESS_PATCH)],
+            capture_output=True,
+        ).returncode
+        == 0
+    )
+
+
+def _worker_modified(checkout: Path) -> bool:
+    return (
+        subprocess.run(
+            ["git", "-C", str(checkout), "diff", "--quiet", "HEAD", "--"]
+            + [NIKA_CLAUDE_WORKER]
+        ).returncode
+        != 0
+    )
+
+
+def patch_harness(checkout: Path) -> str:
+    """Make *checkout*'s Claude Code worker pass the staged phase text.
+
+    Returns ``"present"`` when the checkout already holds HARNESS_PATCH and
+    ``"applied"`` after applying it to the working tree. Raises RuntimeError
+    when the patch does not fit the checkout's worker.
+    """
+    if _git_apply(checkout, "--reverse", "--check"):
+        return "present"
+    if not _git_apply(checkout, "--check"):
+        raise RuntimeError(
+            f"{HARNESS_PATCH.name} does not apply to {NIKA_CLAUDE_WORKER} in "
+            f"{checkout}; use a clean NIKA release/0.2.0 checkout"
+        )
+    if not _git_apply(checkout):
+        raise RuntimeError(f"git apply {HARNESS_PATCH.name} failed in {checkout}")
+    return "applied"
+
+
 def reset_stock(checkout: Path) -> None:
-    """Restore NIKA's tracked skill package and drop staged files."""
+    """Restore NIKA's tracked skill package, drop staged files and revert
+    HARNESS_PATCH when this module applied it to the working tree."""
     subprocess.run(
         ["git", "-C", str(checkout), "checkout", "--", NIKA_SKILLS], check=True
     )
     subprocess.run(
         ["git", "-C", str(checkout), "clean", "-fdxq", "--", NIKA_SKILLS], check=True
     )
+    # Revert only the patch: other local edits to the worker are left alone.
+    if _worker_modified(checkout) and _git_apply(checkout, "--reverse", "--check"):
+        if not _git_apply(checkout, "--reverse"):
+            raise RuntimeError(f"cannot revert {HARNESS_PATCH.name} in {checkout}")
 
 
 def stage(path: Path, checkout: Path) -> dict:
@@ -141,8 +194,10 @@ def stage(path: Path, checkout: Path) -> dict:
 
     Writes ``skills/<slug>/`` (visible as ``.claude/skills/<slug>/``) and
     ``.claude/append/<phase>.md``; the stock ``.claude/CLAUDE.md`` stays. ``src/agent/skills``
-    is a host-only path for Firecracker image keys, so staging does not
-    invalidate lab images. Returns the staging record.
+    and ``src/agent/cli/`` are host-only paths for Firecracker image keys, so
+    staging does not invalidate lab images. HARNESS_PATCH is applied for every
+    candidate, including the empty one, so all arms run the same worker code.
+    Returns the staging record.
     """
     reset_stock(checkout)
     root = checkout / NIKA_SKILLS
@@ -150,6 +205,11 @@ def stage(path: Path, checkout: Path) -> dict:
         "candidate": json.loads((path / "meta.json").read_text()).get("name"),
         "digest": digest(path),
         "empty": is_empty(path),
+        "harness_patch": {
+            "name": HARNESS_PATCH.name,
+            "sha256": hashlib.sha256(HARNESS_PATCH.read_bytes()).hexdigest(),
+            "state": patch_harness(checkout),
+        },
     }
     if not record["empty"]:
         for skill in skills(path):

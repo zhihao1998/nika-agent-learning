@@ -120,15 +120,21 @@ def test_lint_rejects_fault_type_skill_missing_frontmatter_and_length(tmp_path):
         assert needle in errors
 
 
-def fake_checkout(tmp_path):
-    co = tmp_path / "nika"
-    skills = co / bundle.NIKA_SKILLS
-    (skills / ".claude").mkdir(parents=True)
-    (skills / "skills").mkdir()
-    (skills / "skills" / ".gitkeep").write_text("")
-    (skills / ".claude" / "CLAUDE.md").write_text("# Shared Skill Index\n")
-    (skills / ".claude" / "skills").symlink_to("../skills")
-    subprocess.run(["git", "init", "-q", str(co)], check=True)
+def worker_preimage() -> str:
+    """The NIKA worker lines HARNESS_PATCH expects (its context and removals)."""
+    hunks, lines = [], None
+    for line in bundle.HARNESS_PATCH.read_text().splitlines():
+        if line.startswith("@@"):
+            lines = []
+            hunks.append(lines)
+        elif lines is not None and line[:1] in (" ", "-"):
+            lines.append(line[1:])
+        elif lines is not None and line and line[:1] != "+":
+            lines = None
+    return "\n\n# ...\n\n".join("\n".join(h) for h in hunks) + "\n"
+
+
+def commit_all(co):
     subprocess.run(["git", "-C", str(co), "add", "."], check=True)
     subprocess.run(
         [
@@ -141,10 +147,25 @@ def fake_checkout(tmp_path):
             "user.name=t",
             "commit",
             "-qm",
-            "init",
+            "commit",
         ],
         check=True,
     )
+
+
+def fake_checkout(tmp_path):
+    co = tmp_path / "nika"
+    worker = co / bundle.NIKA_CLAUDE_WORKER
+    worker.parent.mkdir(parents=True)
+    worker.write_text(worker_preimage())
+    skills = co / bundle.NIKA_SKILLS
+    (skills / ".claude").mkdir(parents=True)
+    (skills / "skills").mkdir()
+    (skills / "skills" / ".gitkeep").write_text("")
+    (skills / ".claude" / "CLAUDE.md").write_text("# Shared Skill Index\n")
+    (skills / ".claude" / "skills").symlink_to("../skills")
+    subprocess.run(["git", "init", "-q", str(co)], check=True)
+    commit_all(co)
     return co
 
 
@@ -157,6 +178,9 @@ def test_stage_mounts_bundle_and_reset_restores_stock(tmp_path):
     (c / "reminders" / "diagnosis.md").write_text("Reminder.\n")
     rec = bundle.stage(c, co)
     root = co / bundle.NIKA_SKILLS
+    worker = co / bundle.NIKA_CLAUDE_WORKER
+    assert "--append-system-prompt-file" in worker.read_text()
+    assert rec["harness_patch"]["state"] == "applied"
     diag = (root / ".claude" / "append" / "diagnosis.md").read_text()
     sub = (root / ".claude" / "append" / "submission.md").read_text()
     assert "Method." in diag and ".claude/skills/name-resolution-fails/SKILL.md" in diag
@@ -173,9 +197,44 @@ def test_stage_mounts_bundle_and_reset_restores_stock(tmp_path):
     assert (root / ".claude" / "CLAUDE.md").read_text() == "# Shared Skill Index\n"
     assert not (root / "skills" / "name-resolution-fails").exists()
     assert not (root / ".claude" / "append").exists()
-    bundle.stage(candidate(tmp_path, "vanilla"), co)
+    assert worker.read_text() == worker_preimage()
+    # The empty bundle runs the same patched worker without an append/ file.
+    rec = bundle.stage(candidate(tmp_path, "vanilla"), co)
     assert (root / ".claude" / "CLAUDE.md").read_text() == "# Shared Skill Index\n"
     assert not (root / ".claude" / "append").exists()
+    assert rec["harness_patch"]["state"] == "applied"
+    assert "--append-system-prompt-file" in worker.read_text()
+
+
+def test_reset_reverts_only_the_harness_patch(tmp_path):
+    co = fake_checkout(tmp_path)
+    worker = co / bundle.NIKA_CLAUDE_WORKER
+    worker.write_text(worker.read_text() + "# local edit\n")
+    bundle.stage(candidate(tmp_path), co)
+    assert "--append-system-prompt-file" in worker.read_text()
+    bundle.reset_stock(co)
+    assert worker.read_text() == worker_preimage() + "# local edit\n"
+
+
+def test_stage_accepts_checkout_that_already_holds_the_patch(tmp_path):
+    co = fake_checkout(tmp_path)
+    subprocess.run(
+        ["git", "-C", str(co), "apply", str(bundle.HARNESS_PATCH)], check=True
+    )
+    commit_all(co)
+    patched = (co / bundle.NIKA_CLAUDE_WORKER).read_text()
+    rec = bundle.stage(candidate(tmp_path), co)
+    assert rec["harness_patch"]["state"] == "present"
+    bundle.reset_stock(co)
+    assert (co / bundle.NIKA_CLAUDE_WORKER).read_text() == patched
+
+
+def test_stage_refuses_a_worker_the_patch_does_not_fit(tmp_path):
+    co = fake_checkout(tmp_path)
+    (co / bundle.NIKA_CLAUDE_WORKER).write_text("# another NIKA version\n")
+    commit_all(co)
+    with pytest.raises(RuntimeError, match="does not apply"):
+        bundle.stage(candidate(tmp_path), co)
 
 
 def test_gate_requires_strict_improvement_on_same_trials():
@@ -245,6 +304,8 @@ from pathlib import Path
 args = sys.argv
 out = Path(args[args.index('--result_dir') + 1])
 md = Path({str(co / bundle.NIKA_SKILLS / ".claude" / "append" / "diagnosis.md")!r}).read_text()
+worker = Path({str(co / bundle.NIKA_CLAUDE_WORKER)!r}).read_text()
+md += '--append-system-prompt-file' in worker and 'PATCHED' or ''
 for sel, run, met in [('a__t01', {{'score_status': 'scored', 'outcome': 'success'}}, {{'rca_f1': 0.5, 'detection_score': 1.0}}),
                       ('h__t01', {{'score_status': 'infra_error', 'outcome': 'infra_error'}}, None)]:
     d = out / 'trials' / sel
@@ -281,7 +342,13 @@ for sel, run, met in [('a__t01', {{'score_status': 'scored', 'outcome': 'success
         "Staged method."
         in (tmp_path / "out" / "nika" / "trials" / "a__t01" / "seen.md").read_text()
     )
+    assert (
+        "PATCHED"
+        in (tmp_path / "out" / "nika" / "trials" / "a__t01" / "seen.md").read_text()
+    )
+    assert s["candidate"]["harness_patch"]["state"] == "applied"
     assert not (co / bundle.NIKA_SKILLS / ".claude" / "append").exists()
+    assert (co / bundle.NIKA_CLAUDE_WORKER).read_text() == worker_preimage()
     assert "secret" not in (tmp_path / "out" / "run-config.yaml").read_text()
 
 

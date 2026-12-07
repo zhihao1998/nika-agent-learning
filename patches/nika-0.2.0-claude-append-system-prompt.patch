@@ -1,0 +1,36 @@
+Claude Code worker change for skill evolution (NIKA release/0.2.0).
+
+API-key mode runs claude -p --bare, which skips CLAUDE.md discovery. When the
+workspace skill package holds .claude/append/<phase>.md, pass it with
+--append-system-prompt-file. The stock package has no append/ directory, so
+stock runs compose the same command as before. The skill-evolution executor
+applies this patch to the NIKA checkout for each batch and reverts it after.
+
+diff --git a/src/agent/cli/claude/claude_worker.py b/src/agent/cli/claude/claude_worker.py
+index 6a9f6a9e6..8c9a44612 100644
+--- a/src/agent/cli/claude/claude_worker.py
++++ b/src/agent/cli/claude/claude_worker.py
+@@ -38,6 +38,10 @@ from agent.utils.reasoning_effort import map_anthropic_effort
+ from agent.utils.skills import prepare_claude_workspace, skills_enabled
+ 
+ 
++# Per-phase system-prompt additions of a staged skill bundle, under .claude/.
++APPEND_DIRNAME = "append"
++
++
+ def _build_mcp_json(servers: dict) -> str:
+     """Serialise an MCP server dict (from MCPServerConfig) as JSON."""
+     mcp_servers: dict = {}
+@@ -191,6 +195,12 @@ class ClaudeWorker:
+             cmd += ["--effort", effort]
+         if skills_enabled():
+             cmd += ["--setting-sources", "project"]
++            # A staged skill bundle (experiment): --bare skips CLAUDE.md
++            # discovery, so pass the phase text explicitly. The stock skill
++            # package has no append/ directory, so stock runs are unchanged.
++            append = self.workspace / ".claude" / APPEND_DIRNAME / f"{self.phase}.md"
++            if append.is_file():
++                cmd += ["--append-system-prompt-file", str(append)]
+         cmd.append(prompt)
+ 
+         self._logger.log("prompt", {"text": prompt})
