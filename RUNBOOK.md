@@ -15,7 +15,7 @@ cp configs/service.json state/config.json
 
 For an existing NIKA-supported subscription login, copy `configs/subscription.json` instead. Credentials stay in the normal NIKA login store. Never put API keys in experiment JSON or candidate source. Subscription Responses requests use the fixed low reasoning effort; this transport does not enforce the configured output-token cap.
 
-The service template uses the existing mcmgt01 load balancer. Start a model through its documented Slurm serving workflow. Inspect `/v1/models` and `/status`; wait until the selected model is ready. Set the exact serving job IDs before initialization. The controller never starts, replaces, or cancels a model job.
+The service template points at an OpenAI-compatible model server. Start the model with your serving stack. Inspect `/v1/models` and `/status`; wait until the selected model is ready. Set the exact serving job IDs before initialization. The controller never starts, replaces, or cancels a model job.
 
 Fill in the configuration, using your actual job ID for a service-backed run:
 
@@ -39,7 +39,7 @@ PY
 | --- | --- |
 | `nika_commit` | Exact clean native checkout to execute |
 | `model`, `model_api`, `provider`, `base_url` | Fixed serving model and transport |
-| `serving_job_ids` | Required allowlist of ready backends for the mcmgt01 service |
+| `serving_job_ids` | Required allowlist of ready serving backends |
 | `serving_exclusive` | Require idle serving before a task and monitor load during execution |
 | `state_dir` | Absolute experiment-owned native state directory |
 | `execution_mode`, `execution_options` | Standard NIKA native or Firecracker settings |
@@ -161,4 +161,4 @@ uv run python scripts/audit_meta_resources.py state/resources.json \
 
 `results.json` and `results.md` separate search, selection, and final scores and report cost including retries. The plot separates candidate scores from best-so-far search scores. `attempts.csv` links each score to its native session, model/tool calls, submission, metrics, and run identity. Verification checks source integrity, score attribution, budgets, and task/configuration pairing.
 
-The resource inspector does not delete resources. Close recorded experiment-owned sessions with NIKA lifecycle commands. Cancel only a Slurm model job you created after all runs are finished. Keep unrelated sandboxes, sessions, model jobs, and reusable caches.
+The resource inspector does not delete resources. Close recorded experiment-owned sessions with NIKA lifecycle commands. Stop only a model job you created after all runs are finished. Keep unrelated sandboxes, sessions, model jobs, and reusable caches.

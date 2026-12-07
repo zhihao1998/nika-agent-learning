@@ -1,0 +1,23 @@
+{
+  "_comment": "Example executor config. Set checkout and nika to a NIKA release/0.2.0 checkout, model and base_url to an OpenAI-compatible endpoint that also provides the Anthropic Messages API, and api_key_file to a file holding its key. Size concurrency to the host: about 6 GiB per light slot and 24 GiB per heavy slot.",
+  "checkout": "/absolute/path/to/nika",
+  "nika": "/absolute/path/to/nika/.venv/bin/nika",
+  "base_run_config": "configs/skillevo/nika-base-native.yaml",
+  "release": "0.2.0",
+  "model": "Qwen3.6-35B-A3B-FP8",
+  "base_url": "http://localhost:8000/v1",
+  "api_key_file": "~/.config/nika-learning/api-key",
+  "reasoning_effort": "medium",
+  "execution": {
+    "mode": "native"
+  },
+  "heavy_concurrency": 1,
+  "state_dir": "/absolute/path/to/study-state",
+  "rounds": 8,
+  "selection_top_k": 2,
+  "selection_trials": 2,
+  "test_trials": 3,
+  "max_bundle_tokens": 6000,
+  "propose_timeout": 2400,
+  "concurrency": 4
+}

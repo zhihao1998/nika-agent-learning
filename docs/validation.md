@@ -4,7 +4,7 @@ The automatic pipeline completed real network/model acceptance before source cle
 
 ## Qwen3-8B pilot and failure review
 
-The November 3, 2026 study `meta-qwen3-8b-20261103` used a fixed Qwen3-8B checkpoint for both proposing and diagnosis. It ran the official loop through native NIKA `b75313bd`, controller `0228fb8`, normal agent sandboxes, and Firecracker on xwangz-vm. A separate three-request protocol check and a healthy sandbox episode completed before formal initialization. The sandbox episode submitted a valid but incorrect diagnosis, scored zero, and cleaned up.
+The November 3, 2026 study `meta-qwen3-8b-20261103` used a fixed Qwen3-8B checkpoint for both proposing and diagnosis. It ran the official loop through native NIKA `b75313bd`, controller `0228fb8`, normal agent sandboxes, and Firecracker. A separate three-request protocol check and a healthy sandbox episode completed before formal initialization. The sandbox episode submitted a valid but incorrect diagnosis, scored zero, and cleaned up.
 
 | Stage | Observed result |
 | --- | --- |
@@ -18,7 +18,7 @@ The proposer made three proposals but read only the domain specification and run
 
 The formal partial run recorded 47 model requests (20 agent and 27 optimizer), 229,832 input tokens, 31,378 output tokens, and 14 primitive calls. This excludes the separate preflight and bootstrap checks. The main serving allocation lasted 2,659 seconds on two V100 GPUs, approximately 1.48 allocated GPU-hours. The controller released its job and the resource audit found no owned sessions, sandboxes, workspaces, or VM copies. Artifact verification reported no integrity errors. These checks establish provenance and cleanup, not efficacy.
 
-Raw source records remain outside Git: xwangz-vm `/home/ubuntu/nika-agent-learning-validation/runs/meta-qwen3-8b-20261103/`, and nika01 `state/qwen3-8b-20261103/` in the validation worktree. Original attempts and scores remain unchanged.
+Raw source records remain outside Git, in the run directory `meta-qwen3-8b-20261103/` and the validation worktree state. Original attempts and scores remain unchanged.
 
 ## Candidate and feedback regression checks
 
@@ -42,8 +42,8 @@ The run recorded 63 agent requests and 27 proposer requests, 1,444,092 input tok
 
 Source records:
 
-- xwangz-vm: `/home/ubuntu/nika-agent-learning-staged/runs/meta-qwen36-pipeline-smoke-20261102/`.
-- nika01: `/workspace/nika-harness-review-archive/PIPELINE-VALIDATION.md` and `meta-qwen36-pipeline-smoke-20261102.tar.gz` in that archive directory.
+- Run directory `meta-qwen36-pipeline-smoke-20261102/`.
+- `PIPELINE-VALIDATION.md` and `meta-qwen36-pipeline-smoke-20261102.tar.gz` in the review archive.
 - The earlier Luna pilot exercised selection, freezing, independent evaluation, candidate failure, and interrupted recovery. Its original report and raw run archive are retained in the same archive directory.
 
 Historical task observations are engineering evidence. The bundled example tasks are not a fresh independent test set. The stopped 0.2.0 expanded experiment did not establish a quality improvement.
@@ -60,6 +60,6 @@ The source-cleanup revision passed 20 offline regression tests. The NIKA adaptat
 
 ## Cleanup network integration check
 
-A separate deterministic `mock` client executed one healthy `dc_clos` task through the new rollout CLI on xwangz-vm. Native outcome was success, reward 1.0, and all three primitive calls completed without errors. NIKA restored a real Firecracker network and completed submission and scoring. This client made no model requests and used the built-in test-agent path, so this is not new normal-sandbox/model acceptance or a performance measurement.
+A separate deterministic `mock` client executed one healthy `dc_clos` task through the new rollout CLI. Native outcome was success, reward 1.0, and all three primitive calls completed without errors. NIKA restored a real Firecracker network and completed submission and scoring. This client made no model requests and used the built-in test-agent path, so this is not new normal-sandbox/model acceptance or a performance measurement.
 
-The executed native source was `61b3ede4`; later changes retain the full MCP protocol payload in host logs and correct documentation. Offline regressions cover those changes. The run is `/home/ubuntu/nika-harness-review-runs/attempt-01/`, with a local copy at `/workspace/nika-harness-review-archive/cleanup-native-episode/`. Its cleanup inspection found no running owned sessions or VM copies. The reusable prepared image remains cached.
+The executed native source was `61b3ede4`; later changes retain the full MCP protocol payload in host logs and correct documentation. Offline regressions cover those changes. The run is `attempt-01/`, with a copy as `cleanup-native-episode/` in the review archive. Its cleanup inspection found no running owned sessions or VM copies. The reusable prepared image remains cached.

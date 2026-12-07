@@ -1,0 +1,314 @@
+{
+  "dev_search": [
+    "campus_lan__load_balancer_ov__h3e3af67de17f",
+    "campus_lan__mac_address_conf__h5cbed84b3a25",
+    "enterprise_branch__host_ip_c__h7b6036ed29b1",
+    "enterprise_branch__mtu_misma__hd4dc0ff740ca",
+    "isp_abilene_ebgp_rpki__bgp_r__h15059e4a06eb",
+    "isp_di-yuan__healthy__s__isi__h0f29f1dfa7a6",
+    "isp_india35__link_packet_cor__h4529855ae333",
+    "isp_pdh__healthy__s__ospf__e__h0b99fe8ebb29",
+    "k8s_lab__arp_cache_poisoning__h94a5af818629",
+    "llmd_lab__k8s_networkpolicy__h6f77d96a44d4",
+    "p4_dc_fabric__p4_table_resou__h78c866a5cc56",
+    "p4_dc_gateway__p4_tcam_entry__he9af85e642b9"
+  ],
+  "dev_selection": [
+    "campus_lan__dhcp_spoofed_sub__h700baa99d83c",
+    "enterprise_branch__wireguard__h6a17fbe319c4",
+    "isp_dfn-bwin__healthy__s__os__ha6a69fb49da5",
+    "isp_dfn-bwin__link_down__s__hd6e5b229e38b",
+    "isp_dfn-bwin_ebgp_rtbh__ospf__h35ca131ed66a",
+    "isp_di-yuan__healthy__s__osp__h7f5199904fb9",
+    "isp_nobel-eu__bgp_acl_block__h1852b8a25b7e",
+    "p4_dc_fabric__host_missing_i__h54dc3ea81bb8"
+  ],
+  "eligible_scenarios": "all",
+  "excluded_backends": [],
+  "excluded_scenarios": [],
+  "families": {
+    "campus_lan__dhcp_missing_sub__h495aae94c5be": "addressing_neighbor_naming",
+    "campus_lan__dhcp_spoofed_dns__h4ee0ce80b947": "security",
+    "campus_lan__dhcp_spoofed_sub__h700baa99d83c": "security",
+    "campus_lan__dns_service_down__h88cd16fc8e7e": "addressing_neighbor_naming",
+    "campus_lan__load_balancer_ov__h3e3af67de17f": "service_networking",
+    "campus_lan__mac_address_conf__h5cbed84b3a25": "addressing_neighbor_naming",
+    "dc_clos__arp_acl_block__m__heebcdfb08b4d": "forwarding_encapsulation_policy",
+    "dc_clos__healthy__l": "healthy",
+    "dc_clos__host_incorrect_gate__hdfd5978709a2": "addressing_neighbor_naming",
+    "dc_clos__receiver_resource_c__ha2be5b357067": "endpoint_application",
+    "enterprise_branch__host_ip_c__h7b6036ed29b1": "addressing_neighbor_naming",
+    "enterprise_branch__mtu_misma__hd4dc0ff740ca": "forwarding_encapsulation_policy",
+    "enterprise_branch__wireguard__h6a17fbe319c4": "forwarding_encapsulation_policy",
+    "enterprise_branch__wireguard__hcd29627d2190": "forwarding_encapsulation_policy",
+    "isp_abilene_ebgp_rpki__bgp_r__h15059e4a06eb": "routing_control_plane",
+    "isp_dfn-bwin__healthy__s__os__ha6a69fb49da5": "healthy",
+    "isp_dfn-bwin__link_down__s__hd6e5b229e38b": "link_interface",
+    "isp_dfn-bwin_ebgp_rtbh__ospf__h35ca131ed66a": "routing_control_plane",
+    "isp_di-yuan__healthy__s__isi__h0f29f1dfa7a6": "healthy",
+    "isp_di-yuan__healthy__s__osp__h7f5199904fb9": "healthy",
+    "isp_di-yuan__link_capacity_b__h3f527f20073c": "link_interface",
+    "isp_germany50__frr_service_d__h4af1d78aea8d": "routing_control_plane",
+    "isp_india35__link_packet_cor__h4529855ae333": "link_interface",
+    "isp_nobel-eu__bgp_acl_block__h1852b8a25b7e": "forwarding_encapsulation_policy",
+    "isp_pdh__healthy__s__ospf__e__h0b99fe8ebb29": "healthy",
+    "k8s_lab__arp_cache_poisoning__h94a5af818629": "security",
+    "k8s_lab__k8s_networkpolicy_d__hadf9af15da3f": "forwarding_encapsulation_policy",
+    "llmd_lab__healthy": "healthy",
+    "llmd_lab__k8s_networkpolicy__h6f77d96a44d4": "forwarding_encapsulation_policy",
+    "min3clos__bgp_asn_misconfig__h72c7bf7e08f2": "routing_control_plane",
+    "p4_dc_fabric__host_missing_i__h54dc3ea81bb8": "addressing_neighbor_naming",
+    "p4_dc_fabric__p4_table_resou__h78c866a5cc56": "forwarding_encapsulation_policy",
+    "p4_dc_gateway__host_incorrec__hb01d277c5754": "addressing_neighbor_naming",
+    "p4_dc_gateway__icmp_frag_nee__ha855b5fd985e": "forwarding_encapsulation_policy",
+    "p4_dc_gateway__lb_pending_co__he9ad04263eac": "service_networking",
+    "p4_dc_gateway__p4_ecmp_group__hee7f0e686145": "forwarding_encapsulation_policy",
+    "p4_dc_gateway__p4_ecn_thresh__h4bf62883ca88": "traffic_queueing_resource",
+    "p4_dc_gateway__p4_table_reso__h2bab5479b819": "forwarding_encapsulation_policy",
+    "p4_dc_gateway__p4_tcam_entry__he9af85e642b9": "forwarding_encapsulation_policy",
+    "p4_dc_gateway__p4runtime_par__h92346d5301fa": "forwarding_encapsulation_policy",
+    "sdn_l3_clos__arp_cache_poiso__hb377eed72e6e": "security",
+    "sdn_l3_clos__healthy__l": "healthy",
+    "sdn_l3_clos__link_flap__s__h02db78d97263": "link_interface",
+    "sdn_l3_clos__southbound_port__h001765cc535d": "management_orchestration_plane"
+  },
+  "healthy": [
+    "dc_clos__healthy__l",
+    "isp_dfn-bwin__healthy__s__os__ha6a69fb49da5",
+    "isp_di-yuan__healthy__s__isi__h0f29f1dfa7a6",
+    "isp_di-yuan__healthy__s__osp__h7f5199904fb9",
+    "isp_pdh__healthy__s__ospf__e__h0b99fe8ebb29",
+    "llmd_lab__healthy",
+    "sdn_l3_clos__healthy__l"
+  ],
+  "plan": {
+    "dev_search": {
+      "healthy": 2,
+      "split": "dev",
+      "tasks": 12
+    },
+    "dev_selection": {
+      "healthy": 2,
+      "split": "dev",
+      "tasks": 8
+    },
+    "test": {
+      "healthy": 3,
+      "split": "test",
+      "tasks": 24
+    }
+  },
+  "problems": {
+    "campus_lan__dhcp_missing_sub__h495aae94c5be": [
+      "dhcp_missing_subnet"
+    ],
+    "campus_lan__dhcp_spoofed_dns__h4ee0ce80b947": [
+      "dhcp_spoofed_dns"
+    ],
+    "campus_lan__dhcp_spoofed_sub__h700baa99d83c": [
+      "dhcp_spoofed_subnet"
+    ],
+    "campus_lan__dns_service_down__h88cd16fc8e7e": [
+      "dns_service_down"
+    ],
+    "campus_lan__load_balancer_ov__h3e3af67de17f": [
+      "load_balancer_overload"
+    ],
+    "campus_lan__mac_address_conf__h5cbed84b3a25": [
+      "mac_address_conflict"
+    ],
+    "dc_clos__arp_acl_block__m__heebcdfb08b4d": [
+      "arp_acl_block"
+    ],
+    "dc_clos__healthy__l": [
+      "healthy"
+    ],
+    "dc_clos__host_incorrect_gate__hdfd5978709a2": [
+      "host_incorrect_gateway"
+    ],
+    "dc_clos__receiver_resource_c__ha2be5b357067": [
+      "receiver_resource_contention"
+    ],
+    "enterprise_branch__host_ip_c__h7b6036ed29b1": [
+      "host_ip_conflict"
+    ],
+    "enterprise_branch__mtu_misma__hd4dc0ff740ca": [
+      "mtu_mismatch"
+    ],
+    "enterprise_branch__wireguard__h6a17fbe319c4": [
+      "wireguard_allowed_ips_misconfiguration"
+    ],
+    "enterprise_branch__wireguard__hcd29627d2190": [
+      "wireguard_peer_key_misconfiguration"
+    ],
+    "isp_abilene_ebgp_rpki__bgp_r__h15059e4a06eb": [
+      "bgp_rpki_invalid_route_leak"
+    ],
+    "isp_dfn-bwin__healthy__s__os__ha6a69fb49da5": [
+      "healthy"
+    ],
+    "isp_dfn-bwin__link_down__s__hd6e5b229e38b": [
+      "link_down"
+    ],
+    "isp_dfn-bwin_ebgp_rtbh__ospf__h35ca131ed66a": [
+      "ospf_neighbor_missing"
+    ],
+    "isp_di-yuan__healthy__s__isi__h0f29f1dfa7a6": [
+      "healthy"
+    ],
+    "isp_di-yuan__healthy__s__osp__h7f5199904fb9": [
+      "healthy"
+    ],
+    "isp_di-yuan__link_capacity_b__h3f527f20073c": [
+      "link_capacity_bottleneck"
+    ],
+    "isp_germany50__frr_service_d__h4af1d78aea8d": [
+      "frr_service_down"
+    ],
+    "isp_india35__link_packet_cor__h4529855ae333": [
+      "link_packet_corruption"
+    ],
+    "isp_nobel-eu__bgp_acl_block__h1852b8a25b7e": [
+      "bgp_acl_block"
+    ],
+    "isp_pdh__healthy__s__ospf__e__h0b99fe8ebb29": [
+      "healthy"
+    ],
+    "k8s_lab__arp_cache_poisoning__h94a5af818629": [
+      "arp_cache_poisoning"
+    ],
+    "k8s_lab__k8s_networkpolicy_d__hadf9af15da3f": [
+      "k8s_networkpolicy_deny"
+    ],
+    "llmd_lab__healthy": [
+      "healthy"
+    ],
+    "llmd_lab__k8s_networkpolicy__h6f77d96a44d4": [
+      "k8s_networkpolicy_deny"
+    ],
+    "min3clos__bgp_asn_misconfig__h72c7bf7e08f2": [
+      "bgp_asn_misconfig"
+    ],
+    "p4_dc_fabric__host_missing_i__h54dc3ea81bb8": [
+      "host_missing_ip"
+    ],
+    "p4_dc_fabric__p4_table_resou__h78c866a5cc56": [
+      "p4_table_resource_exhaustion"
+    ],
+    "p4_dc_gateway__host_incorrec__hb01d277c5754": [
+      "host_incorrect_ip"
+    ],
+    "p4_dc_gateway__icmp_frag_nee__ha855b5fd985e": [
+      "icmp_frag_needed_filter_misconfiguration"
+    ],
+    "p4_dc_gateway__lb_pending_co__he9ad04263eac": [
+      "lb_pending_connection_update_race"
+    ],
+    "p4_dc_gateway__p4_ecmp_group__hee7f0e686145": [
+      "p4_ecmp_group_member_missing"
+    ],
+    "p4_dc_gateway__p4_ecn_thresh__h4bf62883ca88": [
+      "p4_ecn_threshold_misconfiguration"
+    ],
+    "p4_dc_gateway__p4_table_reso__h2bab5479b819": [
+      "p4_table_resource_exhaustion"
+    ],
+    "p4_dc_gateway__p4_tcam_entry__he9af85e642b9": [
+      "p4_tcam_entry_corruption"
+    ],
+    "p4_dc_gateway__p4runtime_par__h92346d5301fa": [
+      "p4runtime_partial_write"
+    ],
+    "sdn_l3_clos__arp_cache_poiso__hb377eed72e6e": [
+      "arp_cache_poisoning"
+    ],
+    "sdn_l3_clos__healthy__l": [
+      "healthy"
+    ],
+    "sdn_l3_clos__link_flap__s__h02db78d97263": [
+      "link_flap"
+    ],
+    "sdn_l3_clos__southbound_port__h001765cc535d": [
+      "southbound_port_mismatch"
+    ]
+  },
+  "release": "0.2.0",
+  "release_files_sha256": {
+    "benchmark/releases/0.2.0/dev.yaml": "69ac787a9fb140a785261583d4a11b9ffadb260809c50d34add81c2212e9d245",
+    "benchmark/releases/0.2.0/test.yaml": "4779ddf7457fa9002712f5e334269f5b38e173351e8642cb2c2571223c08bb63"
+  },
+  "scenarios": {
+    "campus_lan__dhcp_missing_sub__h495aae94c5be": "campus_lan",
+    "campus_lan__dhcp_spoofed_dns__h4ee0ce80b947": "campus_lan",
+    "campus_lan__dhcp_spoofed_sub__h700baa99d83c": "campus_lan",
+    "campus_lan__dns_service_down__h88cd16fc8e7e": "campus_lan",
+    "campus_lan__load_balancer_ov__h3e3af67de17f": "campus_lan",
+    "campus_lan__mac_address_conf__h5cbed84b3a25": "campus_lan",
+    "dc_clos__arp_acl_block__m__heebcdfb08b4d": "dc_clos",
+    "dc_clos__healthy__l": "dc_clos",
+    "dc_clos__host_incorrect_gate__hdfd5978709a2": "dc_clos",
+    "dc_clos__receiver_resource_c__ha2be5b357067": "dc_clos",
+    "enterprise_branch__host_ip_c__h7b6036ed29b1": "enterprise_branch",
+    "enterprise_branch__mtu_misma__hd4dc0ff740ca": "enterprise_branch",
+    "enterprise_branch__wireguard__h6a17fbe319c4": "enterprise_branch",
+    "enterprise_branch__wireguard__hcd29627d2190": "enterprise_branch",
+    "isp_abilene_ebgp_rpki__bgp_r__h15059e4a06eb": "isp_abilene_ebgp_rpki",
+    "isp_dfn-bwin__healthy__s__os__ha6a69fb49da5": "isp_dfn-bwin",
+    "isp_dfn-bwin__link_down__s__hd6e5b229e38b": "isp_dfn-bwin",
+    "isp_dfn-bwin_ebgp_rtbh__ospf__h35ca131ed66a": "isp_dfn-bwin_ebgp_rtbh",
+    "isp_di-yuan__healthy__s__isi__h0f29f1dfa7a6": "isp_di-yuan",
+    "isp_di-yuan__healthy__s__osp__h7f5199904fb9": "isp_di-yuan",
+    "isp_di-yuan__link_capacity_b__h3f527f20073c": "isp_di-yuan",
+    "isp_germany50__frr_service_d__h4af1d78aea8d": "isp_germany50",
+    "isp_india35__link_packet_cor__h4529855ae333": "isp_india35",
+    "isp_nobel-eu__bgp_acl_block__h1852b8a25b7e": "isp_nobel-eu",
+    "isp_pdh__healthy__s__ospf__e__h0b99fe8ebb29": "isp_pdh",
+    "k8s_lab__arp_cache_poisoning__h94a5af818629": "k8s_lab",
+    "k8s_lab__k8s_networkpolicy_d__hadf9af15da3f": "k8s_lab",
+    "llmd_lab__healthy": "llmd_lab",
+    "llmd_lab__k8s_networkpolicy__h6f77d96a44d4": "llmd_lab",
+    "min3clos__bgp_asn_misconfig__h72c7bf7e08f2": "min3clos",
+    "p4_dc_fabric__host_missing_i__h54dc3ea81bb8": "p4_dc_fabric",
+    "p4_dc_fabric__p4_table_resou__h78c866a5cc56": "p4_dc_fabric",
+    "p4_dc_gateway__host_incorrec__hb01d277c5754": "p4_dc_gateway",
+    "p4_dc_gateway__icmp_frag_nee__ha855b5fd985e": "p4_dc_gateway",
+    "p4_dc_gateway__lb_pending_co__he9ad04263eac": "p4_dc_gateway",
+    "p4_dc_gateway__p4_ecmp_group__hee7f0e686145": "p4_dc_gateway",
+    "p4_dc_gateway__p4_ecn_thresh__h4bf62883ca88": "p4_dc_gateway",
+    "p4_dc_gateway__p4_table_reso__h2bab5479b819": "p4_dc_gateway",
+    "p4_dc_gateway__p4_tcam_entry__he9af85e642b9": "p4_dc_gateway",
+    "p4_dc_gateway__p4runtime_par__h92346d5301fa": "p4_dc_gateway",
+    "sdn_l3_clos__arp_cache_poiso__hb377eed72e6e": "sdn_l3_clos",
+    "sdn_l3_clos__healthy__l": "sdn_l3_clos",
+    "sdn_l3_clos__link_flap__s__h02db78d97263": "sdn_l3_clos",
+    "sdn_l3_clos__southbound_port__h001765cc535d": "sdn_l3_clos"
+  },
+  "seed": 20261123,
+  "sha256": "a882bd7a2862099a4ee0bd48d0616884ee5f2635f9974d6d8991bef6819cc417",
+  "test": [
+    "campus_lan__dhcp_missing_sub__h495aae94c5be",
+    "campus_lan__dhcp_spoofed_dns__h4ee0ce80b947",
+    "campus_lan__dns_service_down__h88cd16fc8e7e",
+    "dc_clos__arp_acl_block__m__heebcdfb08b4d",
+    "dc_clos__healthy__l",
+    "dc_clos__host_incorrect_gate__hdfd5978709a2",
+    "dc_clos__receiver_resource_c__ha2be5b357067",
+    "enterprise_branch__wireguard__hcd29627d2190",
+    "isp_di-yuan__link_capacity_b__h3f527f20073c",
+    "isp_germany50__frr_service_d__h4af1d78aea8d",
+    "k8s_lab__k8s_networkpolicy_d__hadf9af15da3f",
+    "llmd_lab__healthy",
+    "min3clos__bgp_asn_misconfig__h72c7bf7e08f2",
+    "p4_dc_gateway__host_incorrec__hb01d277c5754",
+    "p4_dc_gateway__icmp_frag_nee__ha855b5fd985e",
+    "p4_dc_gateway__lb_pending_co__he9ad04263eac",
+    "p4_dc_gateway__p4_ecmp_group__hee7f0e686145",
+    "p4_dc_gateway__p4_ecn_thresh__h4bf62883ca88",
+    "p4_dc_gateway__p4_table_reso__h2bab5479b819",
+    "p4_dc_gateway__p4runtime_par__h92346d5301fa",
+    "sdn_l3_clos__arp_cache_poiso__hb377eed72e6e",
+    "sdn_l3_clos__healthy__l",
+    "sdn_l3_clos__link_flap__s__h02db78d97263",
+    "sdn_l3_clos__southbound_port__h001765cc535d"
+  ]
+}

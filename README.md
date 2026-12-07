@@ -4,6 +4,8 @@ Run automatic harness engineering experiments on real NIKA network tasks with a 
 
 The adapter runs the [official Meta-Harness](https://github.com/stanford-iris-lab/meta-harness) search loop. Candidate programs can change prompts, context management, diagnostic control flow, and tool wrappers. The operator configures experiments and reviews results; the proposer writes candidates.
 
+The [skill evolution guide](docs/skill-evolution.md) covers learning Markdown skill bundles for Claude Code and evaluating them on NIKA.
+
 ## Run an experiment
 
 You need Linux, Python 3.12 or later, [uv](https://docs.astral.sh/uv/), and a working [NIKA installation](https://github.com/sands-lab/nika) with the rollout API from [NIKA PR #307](https://github.com/sands-lab/nika/pull/307). Prepare the NIKA host and its sandbox backend before starting. Model serving remains a separate operator-managed service.

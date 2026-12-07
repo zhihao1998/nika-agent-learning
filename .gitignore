@@ -10,3 +10,8 @@ state/
 .env.*
 !.env.example
 .DS_Store
+
+# Keep local skill-evolution configs and generated denylists out of Git.
+configs/skillevo/*.json
+!configs/skillevo/example.json
+!configs/skillevo/subsets-*.json

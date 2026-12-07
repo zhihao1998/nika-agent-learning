@@ -1,0 +1,71 @@
+# Base NIKA run config for skill evolution (native Kathara, release/0.2.0).
+# Set the sandbox URL and judge for your NIKA installation.
+# The executor overrides agent.*, nika.execution and benchmark.* per batch.
+agent:
+  type: cli.claude
+  provider: custom
+  model: PLACEHOLDER
+  max_steps: 100
+  timeout_sec: 7200
+  enable_skills: true
+  max_tokens: 8192
+  base_url: PLACEHOLDER
+nika:
+  result_dir: results
+  remote:
+    enabled: false
+    url: null
+    artifact_root: null
+  execution:
+    mode: native
+  sandbox:
+    backend: e2b
+    url: http://localhost:8807
+    keep: false
+    cpus: 2
+    memory: 4g
+    offline_sdk_wheels: true
+    upstream_proxy: null
+  judge:
+    provider: openai
+    model: gpt-5-mini
+  lab:
+    deploy_attempts: 3
+    deploy_ready_timeout_sec: 90
+    deploy_settle_sec: 5
+    undeploy_verify_timeout_sec: 30
+    ready_max_wait_sec: 180
+    ready_retry_delay_sec: 5
+    failure_verify_max_attempts: 3
+    failure_verify_retry_delay_sec: 5
+    containerlab_max_workers: 2
+  mcp:
+    read_timeout_sec: 120
+    gateway_host: 127.0.0.1
+    gateway_port: 0
+  static_validation:
+    enabled: false
+    batfish_heap: 8g
+  runtime_validation:
+    depth: light
+    failure_effect: false
+  metrics:
+    scrape_interval: 15s
+    remote_write:
+      enabled: false
+      url: null
+      username: null
+    share:
+      enabled: false
+      ttl_days: 7
+      allowed_emails: []
+benchmark:
+  release: null
+  split: null
+  batch_size: 1
+  heavy_batch_size: 1
+  case_timeout_sec: 15000
+  continue_on_error: false
+  retry_passes: 0
+  resume: true
+  session_tag: null

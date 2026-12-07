@@ -1,7 +1,7 @@
 {
   "nika_commit": "SET_TO_REVIEWED_NIKA_COMMIT",
   "model": "Qwen3.6-35B-A3B-FP8",
-  "base_url": "http://mcmgt01:18765/v1",
+  "base_url": "http://localhost:8000/v1",
   "provider": "custom",
   "model_api": "chat_completions",
   "serving_job_ids": [],
